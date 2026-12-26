@@ -54,7 +54,7 @@ theorems do not decide it.
 
 ## Check it yourself
 
-The programs test the identities and inequalities of the note on small graphs in exact arithmetic, recompute its numbers, and compute the
+The programs test the main identities and inequalities of Sections 2 and 3 of the note on small graphs in exact arithmetic, recompute its numbers, and compute the
 quoted values of F(G) in two ways. The proof does not need them. They were run with Python 3.12 and need one package:
 
 ```bash
@@ -65,7 +65,7 @@ cd checks && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python run_all.py
 ```
 
-The last line should be `ALL CHECKS PASSED`; the run takes about 15 seconds and 0.1 GB of memory.
+The last line should be `ALL CHECKS PASSED`; the run takes about 15 seconds and 0.2 GB of memory.
 
 | Program | What it does |
 |---|---|
@@ -84,7 +84,7 @@ The question is due to Borbényi, Csikvári and Luo. The study of random subgrap
 short cycles goes back to Alon and Bachmat.
 
 The proofs, programs and text were produced with Anthropic's Claude Opus 5.6, directed by Ignacio Bolívar Centeno, and checked by separate AI
-agents (Claude) and, in part, by Lean, as described above.
+agents (Claude) and, in part, by Lean, as described above. The author has reviewed the text and takes responsibility for its content.
 
 ## Corrections
 

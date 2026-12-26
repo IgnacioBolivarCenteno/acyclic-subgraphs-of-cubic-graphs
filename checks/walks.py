@@ -1,4 +1,4 @@
-"""Section 2 of the note: every identity and inequality of Lemmas 2.1 and 2.2, in exact arithmetic on small graphs."""
+"""Section 2 of the note: the main identities and inequalities of Lemmas 2.1 and 2.2, in exact arithmetic on small graphs."""
 from collections import Counter
 from fractions import Fraction as Fr
 import random
