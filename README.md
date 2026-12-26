@@ -27,7 +27,7 @@ value that we computed is 0.7279, for the Tutte-Coxeter graph; the authors of th
 | | |
 |---|---|
 | Original problem | Answered in the negative, for simple graphs and for multigraphs |
-| Proof | Written: [note.pdf](note.pdf), source [note.tex](note.tex), 6 pages. In the note the theorem has the number 1.2. The proof does not depend on a computer |
+| Proof | Written: [note.pdf](note.pdf), source [note.tex](note.tex), 6 pages. Archived at [doi:10.5281/zenodo.25667317](https://doi.org/10.5281/zenodo.25667317). In the note the theorem has the number 1.2. The proof does not depend on a computer |
 | Lean | **Partial.** Complete for the statement that the supremum is less than 1, in [lean](lean/), for simple graphs and for multigraphs, with only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The value 2^-32 in (a) and all of (b) are not in Lean |
 | Review | No human expert has refereed the proof. Two separate AI agents (Claude), which had neither found nor written the proof, checked (a) and (b) line by line and with programs of their own. One of them read an earlier text, with another proof of Lemma 2.1 and computed numbers in (a); the other read the note as it is here. A third agent (Claude) compared the statement in Lean with the question |
 | Earlier sources | We did not find an earlier answer (search of 2026-12-26; its limits are listed in Section 7 of the note). Closest: [Alon and Bachmat](https://doi.org/10.1002/rsa.20107) (2006) and [Nelson](https://arxiv.org/abs/1502.05009), see below |
