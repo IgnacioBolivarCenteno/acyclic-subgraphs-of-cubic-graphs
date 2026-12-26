@@ -1,0 +1,12 @@
+name = "cubicAcyclic"
+defaultTargets = ["Cubic"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+# Cubic.lean writes the statements out and prints the axioms; the proof is in the folder Cubic
+[[lean_lib]]
+name = "Cubic"
+globs = ["Cubic", "Cubic.+"]

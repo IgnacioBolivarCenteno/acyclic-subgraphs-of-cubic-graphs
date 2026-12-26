@@ -1,0 +1,236 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{microtype}
+\usepackage[margin=2.3cm,top=2cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<->cmbx10}{}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\qedhere}{\tag*{$\square$}}
+\newenvironment{proofd}{\par\smallskip\noindent\textit{Proof.}\ }{\par\medskip}
+\newenvironment{proof}[1][Proof]{\par\smallskip\noindent\textit{#1.}\ }{\hfill$\square$\par\medskip}
+\numberwithin{equation}{section}
+\setlist{itemsep=2pt,topsep=3pt}
+\AtBeginDocument{\abovedisplayskip=6pt plus 2pt minus 3pt \belowdisplayskip=6pt plus 2pt minus 3pt \abovedisplayshortskip=3pt plus 2pt \belowdisplayshortskip=5pt plus 2pt minus 2pt}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\rev}{\bar}
+\newcommand{\lgtwo}{\log_2}
+\newcommand{\prog}[1]{\texttt{#1}}
+\title{\vspace{-1.6cm}Acyclic subgraphs of cubic graphs:\\ the share of edge sets without a cycle is bounded away from 1}
+\author{Ignacio Bol\'ivar Centeno}
+\date{2026-12-26}
+\begin{document}
+\maketitle
+\vspace{-0.3cm}
+\begin{abstract}\noindent
+For a finite graph $G$ let $F(G)$ be the number of edge sets of $G$ that contain no cycle, and $e(G)$ the number of edges. Borb\'enyi, Csikv\'ari and Luo asked whether the supremum of $F(G)/2^{e(G)}$ over all $3$-regular graphs is $1$. We prove that it is not: the ratio is at most $1-2^{-32}$ for every cubic graph with at least one vertex, and for every $\kappa<1/30$ it is at most $C_\kappa n^{-\kappa}$ for all cubic graphs with $n$ vertices. Loops, multiple edges and disconnected graphs are allowed. The ratio is the probability that a random subgraph is acyclic when each edge is kept with probability $1/2$, which is the critical value for cubic graphs; for every other fixed probability the question was settled by Alon and Bachmat. The statement that the supremum is less than $1$ is also proved in the proof assistant Lean, with a much smaller constant than $2^{-32}$; the bound $C_\kappa n^{-\kappa}$ and the value $2^{-32}$ are not covered by the Lean proof.
+\end{abstract}
+
+\section{The question, the theorem, and what was known}
+\begin{problem}[Borb\'enyi, Csikv\'ari, Luo {\cite[Problem 1.3]{BCL}}]\label{pr:main}
+Let $\mathcal G_3$ be the family of $3$-regular graphs. Is it true that $\sup_{G\in\mathcal G_3}F(G)/2^{e(G)}=1$?
+\end{problem}
+Here $F(G)=T_G(2,1)$ is the number of acyclic edge sets (forests). The authors point out that the ratio can be rather large: for the Tutte-Coxeter graph, with $30$ vertices and girth $8$, it is about $0.728$. They also show that $F(G_n)^{1/v(G_n)}\to2^{3/2}$ if the girth of the cubic graphs $G_n$ tends to infinity, where $v$ is the number of vertices; so on the exponential scale the trivial bound $F(G)\le2^{e(G)}=2^{3v(G)/2}$ is sharp.
+
+In this note a \emph{cubic graph} is a finite graph with at least one vertex in which every vertex has degree $3$; it may be disconnected and may have loops (which count twice in the degree) and multiple edges. A loop is a cycle of length $1$ and two parallel edges form a cycle of length $2$. The source does not say whether $\mathcal G_3$ is restricted to simple graphs; the theorem covers both readings. The empty graph has ratio $1$ and has to be excluded.
+
+\begin{theorem}\label{thm:main}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Every cubic graph satisfies $F(G)/2^{e(G)}\le1-2^{-32}$.
+\item For every $\kappa<1/30$ there is a constant $C_\kappa$ such that $F(G)/2^{e(G)}\le C_\kappa\,n^{-\kappa}$ for every cubic graph $G$ with $n$ vertices.
+\end{enumerate}
+\end{theorem}
+So the answer to Problem \ref{pr:main} is no. By (b) the ratio tends to $0$ as $n\to\infty$, uniformly over all cubic graphs with $n$ vertices; since there are finitely many cubic graphs with a given number of vertices, the supremum is attained by some graph.
+
+\paragraph{Examples.} The complete graph $K_4$ has $38$ acyclic edge sets out of $2^6$, a ratio of $0.594$. For the Petersen graph the count is $22292/2^{15}=0.680$, for the Heawood graph $1469920/2^{21}=0.701$, for the McGee graph $49387384676/2^{36}=0.719$, and for the Tutte-Coxeter graph $25610812464320/2^{45}=0.728$. We do not know which cubic graph has the largest ratio.
+
+\paragraph{Relation to the work of Alon and Bachmat, and of Nelson.} Keep every edge of $G$ independently with probability $p$. Then $F(G)/2^{e(G)}$ is the probability that the random subgraph is acyclic for $p=1/2$. Alon and Bachmat \cite{AB} studied this probability for $d$-regular graphs. For every fixed $\varepsilon>0$ and $p=(1+\varepsilon)/(d-1)$ they show that it tends to $0$ as $n\to\infty$, uniformly over all $d$-regular graphs with $n$ vertices \cite[Theorem 2.1]{AB}; and for every $\varepsilon,\delta>0$ and $p=(1-\varepsilon)/(d-1)$ they construct $d$-regular graphs for which it is at least $1-\delta$ \cite[Theorem 4.1]{AB}. Nelson \cite{Nelson} extended the first statement to simple graphs of average degree at least $\mu>2$ and $p\ge1/(\mu-1)+\varepsilon$. For $d=3$ the critical value $1/(d-1)$ is exactly $1/2$. So these theorems settle the analogue of Problem \ref{pr:main} for each fixed $p\ne1/2$, with opposite answers on the two sides, and say nothing at $p=1/2$. The probability decreases when $p$ grows, so a bound below $1$ for some $p<1/2$ would imply one for $p=1/2$; their constructions show that there is no such bound. What we share with these papers is the use of non-backtracking walks and, with \cite{AB}, of a maximal family of disjoint short cycles. In the language of coding theory the ratio is the probability that the cycle code of $G$ recovers from erasures of rate $1/2$; we know of thresholds for cycle codes \cite{NvZ}, but of no statement at the critical value.
+
+\paragraph{Earlier answers.} We did not find an earlier answer to Problem \ref{pr:main} (search of 2026-12-26). What was searched and what could not be read is listed in Section \ref{sec:credits}.
+
+\paragraph{Not proved.} The constants $2^{-32}$ and $1/30$ are what the method gives without an attempt to optimise them; we do not claim that they are sharp. We do not know the true rate of decay. In a random cubic graph the expected number of cycles of length $k$ tends to $2^k/(2k)$, so the expected number of those that are kept tends to $1/(2k)$; if only lengths up to about $n^{1/3}$ matter and the cycles behave independently, the ratio should be of order $n^{-1/6}$ for such graphs. This is a heuristic, not a result. Regular graphs of degree $d\ge4$ at $p=1/(d-1)$ are not treated.
+
+\paragraph{Plan.} Let $\Prob$ be the probability for $p=1/2$; kept edges are called \emph{open}. If $G$ has many disjoint short cycles, one of them is open with high probability. Otherwise we delete few vertices and are left with a graph $H$ without short cycles. It still has many closed non-backtracking walks (Lemma \ref{lem:many}), most of them run around cycles (Lemma \ref{lem:cyc}), and so the expected number of open cycles of length at most $L$ is of order at least $\log L$. The remaining difficulty is that open cycles might appear in clusters. Lemma \ref{lem:one} deals with this: it bounds from below the probability that a given cycle is the only open one.
+
+\section{Closed walks without backtracking}\label{sec:walks}
+\paragraph{Setting for Sections \ref{sec:walks} and \ref{sec:one}.} $G$ is a cubic graph with $n$ vertices, $X$ is a set of $D$ vertices, $s\ge1$ is an integer, and $H=G-X$ has no cycle of length at most $2s$. So $H$ is a simple graph with maximum degree at most $3$.
+
+A \emph{dart} is an edge of $H$ with a direction; $\rev d$ is the reverse of $d$. For darts $d,d'$ let $B(d,d')=1$ if $d'$ starts where $d$ ends and $d'\ne\rev d$, and $B(d,d')=0$ otherwise. A sequence of $r\ge1$ darts, each of which may follow the one before in this sense, is a \emph{non-backtracking walk} of length $r$, and $B^{k}(d,d')$ is the number of those of length $k+1$ from $d$ to $d'$. All row and column sums of $B$ are at most $2$, and reversal gives $B^k(d,d')=B^k(\rev d',\rev d)$. Let
+\[
+\tau_N=\operatorname{tr}B^N,\qquad T_N=\tau_N/2^N,\qquad t_h=T_{2h}=\tau_{2h}/4^h .
+\]
+So $\tau_N$ counts the closed non-backtracking walks of length $N$ with a starting dart, without backtracking at the start either.
+
+\begin{lemma}\label{lem:many}
+Let $k\ge1$ and $\beta=1-(k+2)D/n$. If $\beta\ge0$, then
+\begin{equation}\label{eq:many}
+\sum_{h=1}^{k-1}\omega_{k-h}\,t_h\ \ge\ \beta^2-3n\,2^{-k},\qquad \omega_m=\frac m{2^{m+1}},\qquad\sum_{m\ge1}\omega_m=1,\quad \omega_m\le\tfrac14 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $f_k=\sum_{d,d'}B^k(d,d')^2$ and $y_j=\sum_dB^j(\rev d,d)$. We first show
+\begin{equation}\label{eq:rec}
+f_{k+1}\le2f_k+y_{2k+1},\qquad y_{j+2}\le2y_j+\tau_{j+1},\qquad f_0\le3n,\quad y_0=y_1=0 .
+\end{equation}
+The last three relations are clear: $H$ has at most $3n$ darts, $\rev d\ne d$, and $B(\rev d,d)=0$. For two darts $e,e'$ we have
+\begin{equation}\label{eq:pair}
+\sum_dB(d,e)B(d,e')\ \le\ 2\,[e=e']+B(\rev e,e').
+\end{equation}
+Indeed, a dart $d$ that contributes ends at the common starting point $v$ of $e$ and $e'$, and $d\ne\rev e,\rev e'$. If $e=e'$ there are at most two such $d$. If $e\neq e'$, at most one dart ends at $v$ besides $\rev e$ and $\rev e'$, because $v$ has degree at most $3$, and $B(\rev e,e')=1$. By \eqref{eq:pair} and $B^k(e,d')=B^k(\rev d',\rev e)$,
+\begin{align*}
+f_{k+1}&=\sum_{d'}\sum_{e,e'}B^k(e,d')B^k(e',d')\sum_dB(d,e)B(d,e')\\
+&\le2f_k+\sum_{d'}\sum_{e,e'}B^k(\rev d',\rev e)B(\rev e,e')B^k(e',d')=2f_k+y_{2k+1}.
+\end{align*}
+In the same way, since $B(e',d)=B(\rev d,\rev e')$ and by \eqref{eq:pair} for the pair $e,\rev e'$ (summing over $\rev d$ instead of $d$),
+\[
+y_{j+2}=\sum_{e,e'}B^j(e,e')\sum_dB(\rev d,e)B(\rev d,\rev e')\le\sum_{e,e'}B^j(e,e')\bigl(2\,[e=\rev e']+B(e',e)\bigr)=2y_j+\tau_{j+1},
+\]
+where $B(\rev e,\rev e')=B(e',e)$ was used. This proves \eqref{eq:rec}. Solving the recursions, $y_{2i-1}\le\sum_{h=1}^{i-1}2^{i-1-h}\tau_{2h}$ and
+\begin{equation}\label{eq:upper}
+f_k\le2^kf_0+\sum_{i=1}^{k}2^{k-i}y_{2i-1}\le3n\,2^k+\sum_{h=1}^{k-1}(k-h)\,2^{k-1-h}\,\tau_{2h}=4^k\Bigl(3n\,2^{-k}+\sum_{h=1}^{k-1}\omega_{k-h}t_h\Bigr).
+\end{equation}
+For a lower bound, consider first all of $G$, with darts and walks defined in the same way (a loop gives two darts). It has $3n$ darts, each of them has exactly two successors and two predecessors, so there are $3n\,2^k$ non-backtracking walks with $k+1$ darts, and in a uniformly random one each dart is uniformly distributed. Hence each of its $k+2$ vertices is uniformly distributed, and the walk avoids $X$ with probability at least $\beta$. So the sum of the entries of $B^k$ is at least $3n\,2^k\beta$. As $\beta\ge0$, we may square, and the Cauchy-Schwarz inequality over at most $(3n)^2$ pairs of darts gives $f_k\ge4^k\beta^2$. With \eqref{eq:upper} this is \eqref{eq:many}. The two facts about $\omega_m$ are immediate.
+\end{proof}
+
+Let $c_N$ be the number of cycles of length $N$ in $H$, and for real numbers $0\le M<L$ let
+\[
+S_{(M,L]}=\sum_{M<N\le L}c_N2^{-N},\qquad S_{\le L}=S_{(0,L]},\qquad R_L=\sum_{1\le N\le L}T_N/N .
+\]
+$S_{\le L}$ is the expected number of open cycles of length at most $L$. A cycle of length $N$ gives $2N$ closed non-backtracking walks, so $U_N=\tau_N-2N\,c_N\ge0$ counts the closed non-backtracking walks of length $N$ that visit some vertex twice, and
+\begin{equation}\label{eq:TcU}
+\frac{T_N}N=2c_N2^{-N}+\frac{U_N}{N2^N}.
+\end{equation}
+
+\begin{lemma}\label{lem:cyc}
+For every $L\ge1$ we have $\displaystyle\sum_{1\le N\le L}\frac{U_N}{N2^N}\le\frac94\,L^2\,2^{-s}R_L$.
+\end{lemma}
+\begin{proofd}
+We use a simple fact. A non-backtracking walk in a forest is a path, and a forest has at most one path between two vertices. Since at most $2s$ edges of $H$ never contain a cycle, it follows that (i) no non-backtracking walk of length $r$, $1\le r\le2s$, returns to its starting vertex, and (ii) there is at most one non-backtracking walk of length $s$ from one given vertex to another given vertex.
+
+Let $A_r(u)$ be the number of non-backtracking walks of length $r$ that start and end at the vertex $u$; here the last dart may be the reverse of the first. By (i), $A_r(u)=0$ for $r\le2s$. For $r>2s$ there are at most $3\cdot2^{r-s-1}$ choices for the first $r-s$ darts, and the rest is determined by (ii). So $A_r(u)\le\frac32\,2^{r-s}$ for all $r$. Next, a walk counted by $A_r(u)$ is a closed one counted by $\tau_r$, or its last dart is the reverse of its first; hence, by \eqref{eq:rec},
+\[
+\sum_uA_r(u)=\tau_r+y_{r-1}\le\tau_r+\sum_{1\le i<r/2}2^{i-1}\tau_{r-2i},\qquad
+\sum_{r\le L}2^{-r}\sum_uA_r(u)\le\Bigl(1+\sum_{i\ge1}\frac{2^{i-1}}{4^i}\Bigr)\sum_{r\le L}T_r=\frac32\sum_{r\le L}T_r .
+\]
+A closed walk counted by $U_N$ visits a vertex $u$ at two of its $N$ positions. Cutting it there gives two walks from $u$ to $u$, of lengths $r$ and $N-r$. The walk is determined by the position of the first cut, $r$, $u$ and the two parts, so $U_N\le N\sum_{r=1}^{N-1}\sum_uA_r(u)A_{N-r}(u)$. Therefore
+\[
+\sum_{N\le L}\frac{U_N}{N2^N}\le\sum_{r\le L}\sum_{r'\le L}\sum_u\frac{A_r(u)}{2^r}\,\frac{A_{r'}(u)}{2^{r'}}\le L\cdot\frac32\,2^{-s}\cdot\frac32\sum_{r\le L}T_r\le\frac94\,L^2\,2^{-s}R_L .\qedhere
+\]
+\end{proofd}
+
+\section{A cycle that is the only open one}\label{sec:one}
+Fix $L\ge1$. An \emph{ear} of a cycle $C$ of $H$ is a path of length at most $L$ that has no edge in $C$ and meets $C$ in its two ends only, and these are different. Let $e(C)=\sum_P2^{-|P|}$, the sum over all ears of $C$, where $|P|$ is the number of edges. For $M\ge0$ let $q_M$ be the probability that no cycle of $H$ of length at most $M$ is open; $q_0=1$.
+
+\begin{lemma}\label{lem:one}
+For $0\le M<L$ we have $\displaystyle q_M-q_L\ge q_L\sum_{M<|C|\le L}2^{-|C|}\bigl(1-e(C)\bigr)$, the sum over the cycles $C$ of $H$ with these lengths.
+\end{lemma}
+\begin{proof}
+For a cycle $C$ with $|C|\le L$ let $E_C$ be the event that $C$ is open and no other cycle of length at most $L$ is open. Consider the events
+\begin{itemize}
+\item[$D_1$:] none of the cycles of length at most $L$ that have no edge in common with $C$ is open;
+\item[$D_2$:] no ear of $C$ is open (that is, has all its edges open).
+\end{itemize}
+If $C$ is open and $D_1$, $D_2$ occur, then $E_C$ occurs. To see this, let $C'\ne C$ be an open cycle with $|C'|\le L$ that has a common edge with $C$. It also has an edge outside $C$. Follow $C'$ from this edge in both directions until a vertex of $C$ is reached. This gives a part $P$ of $C'$ that has no edge in $C$ and meets $C$ in its ends only. If the ends of $P$ were equal, $P$ would be all of $C'$, and $C'$ would have no common edge with $C$. So the ends are different and $P$ is an open ear, against $D_2$.
+
+The events $D_1$ and $D_2$ depend only on edges outside $C$, so they are independent of the event that $C$ is open. Both are decreasing (they are preserved when open edges are closed), so $\Prob(D_1\cap D_2)\ge\Prob(D_1)\Prob(D_2)$ by Harris' inequality \cite{Harris}. Moreover $\Prob(D_1)\ge q_L$, because $D_1$ occurs whenever no cycle of length at most $L$ is open, and $\Prob(D_2)\ge1-e(C)$ by the union bound. Hence $\Prob(E_C)\ge2^{-|C|}q_L(1-e(C))$; if $e(C)>1$ this is trivially true.
+
+The events $E_C$ with $M<|C|\le L$ are pairwise disjoint. Each of them implies that some cycle of length at most $L$ is open, but none of length at most $M$. The sum of their probabilities is at most $q_M-q_L$.
+\end{proof}
+
+\begin{lemma}\label{lem:ears}
+$\displaystyle\sum_{|C|\le L}2^{-|C|}e(C)\le\frac34\,L^3\,2^{-s}\,S_{\le L}$.
+\end{lemma}
+\begin{proofd}
+If $P$ is an ear of $C$, then $C\cup P$ is a theta graph: two vertices $x,y$ joined by three paths (arcs) without common inner vertices. Each theta graph $\Theta$ arises from at most three pairs $(C,P)$, since $P$ is one of its arcs. So the left-hand side is at most $3\sum_\Theta2^{-|\Theta|}$, over the theta graphs that arise from pairs with $|C|\le L$, $|P|\le L$. Let $Q$ be the longest arc of $\Theta$ and $C_0$ the cycle formed by the two others; ties are broken by an order of all paths of $H$ that is fixed in advance. Then $|C_0|\le|C|\le L$, and $b=|Q|\le L$. Any two arcs form a cycle, so together they have at least $2s+1$ edges, and therefore $b\ge s+1$.
+
+Given $C_0$, there are at most $L^2/2$ choices for the pair $\{x,y\}$. Given also $b$, there are at most $2^{b-s-1}$ choices for $Q$: start at $x$ (one of the two ends, chosen by a fixed rule); the first dart is determined, since $x$ has degree at most $3$ and two of its edges are in $C_0$; for each of the next $b-1-s$ darts there are at most two choices; and the last $s$ darts are determined by (ii) in the proof of Lemma \ref{lem:cyc}. Hence
+\[
+3\sum_\Theta2^{-|\Theta|}\le3\sum_{|C_0|\le L}2^{-|C_0|}\,\frac{L^2}2\sum_{b\le L}2^{-b}\,2^{b-s-1}\le\frac34\,L^3\,2^{-s}S_{\le L}.\qedhere
+\]
+\end{proofd}
+
+\section{Proof of part (a)}\label{sec:a}
+\paragraph{Removal of short cycles.} Let $G$ be a cubic graph with $n$ vertices and $s\ge1$. Take a maximal family of vertex-disjoint cycles of length at most $2s$ in $G$; let $m$ be their number and $X$ the set of their vertices. The cycles are independently open, each with probability at least $4^{-s}$, so
+\begin{equation}\label{eq:manycycles}
+F(G)/2^{e(G)}\le(1-4^{-s})^m\le\exp(-4^{-s}m).
+\end{equation}
+By maximality $H=G-X$ has no cycle of length at most $2s$, and $D=|X|\le2sm$. Also $F(G)/2^{e(G)}\le\Prob(H\text{ has no open cycle})\le q_L$ for every $L$. This is the setting of Sections \ref{sec:walks} and \ref{sec:one}.
+
+\paragraph{Small graphs: $n<2^{17}$.} Let $g$ be the girth of $G$, which is finite because $G$ is cubic. By the Moore bound, $n\ge2(2^r-1)$ if $g=2r$ and $n\ge3\cdot2^r-2$ if $g=2r+1$; this holds also for $g=1,2$. In the first case $2^{-g}=4^{-r}\ge4/(n+2)^2$, in the second $2^{-g}=\frac12\,4^{-r}\ge\frac92/(n+2)^2$. As $n$ is even, $n+2\le2^{17}$, so a shortest cycle is open with probability at least $2^{-g}\ge4\cdot2^{-34}=2^{-32}$.
+
+\paragraph{Large graphs: $n\ge2^{17}$.} Let $a=\lfloor\lgtwo n\rfloor\ge17$ and $K=a+4$, so that $3n\,2^{-k}\le\frac38\,2^{K-k}$ for $k\ge K$. We choose $L$ and $s$ below such that $2^s\ge\frac32L^3$ and $2s\ge34$. If $m\ge2^{2s-31}$, then by \eqref{eq:manycycles} the ratio is at most $\exp(-2^{-31})\le1-2^{-31}+2^{-63}<1-2^{-32}$. So let $m\le2^{2s-31}-1$.
+
+\emph{Consequence of the choice of $s$.} We have $\frac94L^22^{-s}\le\frac3{2L}$ and $\frac34L^32^{-s}\le\frac12$. By \eqref{eq:TcU} and Lemma \ref{lem:cyc}, $S_{\le L}\ge\frac12(1-\frac3{2L})R_L$, and by Lemmas \ref{lem:one} (with $M=0$) and \ref{lem:ears},
+\begin{equation}\label{eq:qa}
+\frac1{q_L}\ \ge\ 1+\tfrac12S_{\le L}\ \ge\ 1+\tfrac14\bigl(1-\tfrac3{2L}\bigr)R_L .
+\end{equation}
+
+\emph{Case $17\le a\le29$.} Let $L=2K-2=2a+6$, and $s=17$ if $a\le19$, $s=19$ if $a\ge20$. Then $L\le44$ and $\frac32L^3\le127776<2^{17}$ in the first case, $L\le64$ and $\frac32L^3\le393216<2^{19}$ in the second. Further $D\le34\cdot7=238$ or $D\le38\cdot127=4826$, and $(K+2)D/n\le(a+6)D/2^a$ is at most $23\cdot238/2^{17}<0.05$ or $26\cdot4826/2^{20}<0.12$. Lemma \ref{lem:many} with $k=K$ and $\omega_m\le\frac14$ gives $\sum_{h<K}t_h\ge4(0.88^2-\frac38)>\frac32$. Hence $R_L\ge\sum_{h<K}t_h/(2h)\ge\frac3{2L}\ge\frac3{128}$, and since $L\ge40$, \eqref{eq:qa} gives $1/q_L\ge1+\frac14\cdot\frac{77}{80}\cdot\frac3{128}>1+\frac1{190}$, so $q_L<1-\frac1{200}$.
+
+\emph{Case $a\ge30$.} Let $L=4K-2=4a+14\ge134$ and let $s$ be the least integer with $2^s\ge\frac32L^3$; so $2^s<3L^3$, and $s\ge22$. We use Lemma \ref{lem:many} for all integers $k$ with $K\le k\le2K$. For these
+\[
+\frac{(k+2)D}n\ \le\ \frac{(2K+2)\,2s\,2^{2s-31}}{2^a}\ \le\ \frac{(2a+10)\cdot2\lgtwo(3L^3)\cdot9L^6}{2^{31}\,2^a}\ <\ 0.08 .
+\]
+For $a=30$ the last inequality is a computation. From $a$ to $a+1$ the last fraction is multiplied by $\frac12$ times $(1+\frac4L)^6\,\frac{2a+12}{2a+10}\,\frac{\lgtwo(3(L+4)^3)}{\lgtwo(3L^3)}$; this product decreases in $a$ and is less than $2$ for $a=30$, so the fraction decreases, and the inequality holds for all $a\ge30$. Now multiply \eqref{eq:many} by $1/k$ and sum over $k$. On the left, $1/k\le1/h$ and $\sum_k\omega_{k-h}\le1$, so the sum is at most $\sum_{h<2K}t_h/h\le2R_L$, because $2h\le4K-2=L$. On the right we use $\sum_{k=K}^{2K}\frac1k\ge\ln2>0.69$ and $\sum_{k\ge K}\frac1k\cdot3n2^{-k}\le\frac1K\cdot\frac38\cdot2\le\frac3{4\cdot34}$. So $2R_L\ge0.92^2\cdot0.69-\frac3{136}>0.56$, and \eqref{eq:qa} gives $1/q_L\ge1+\frac14(1-\frac3{268})\,0.28>1.06$, so $q_L<0.95$.
+
+In all cases the ratio is at most $1-2^{-32}$. This proves (a).\hfill$\square$
+
+\section{Proof of part (b)}\label{sec:b}
+Let $0<\kappa<1/30$ (for smaller $\kappa$ the statement is weaker). Choose first $x$ and then $c$ with
+\begin{equation}\label{eq:param}
+4\kappa<x<\tfrac2{15},\qquad 6x+2\kappa<c<1-x .
+\end{equation}
+This is possible, since $6x+2\kappa<\frac{13}2x<1-x$ for $x<\frac2{15}$. Let $s=\lfloor\frac c2\lgtwo n\rfloor$, so that $\frac12n^{c/2}\le2^s\le n^{c/2}$. We consider real numbers $L$ with $1\le L\le n^x$. In what follows $o(1)$ stands for quantities that tend to $0$ as $n\to\infty$ and are bounded by functions of $n$ and of the fixed parameters $\kappa$, $x$, $c$ and $A$ only, not of $G$. We may assume that $n$ is large: since the ratio is at most $1$, a suitable $C_\kappa$ takes care of the remaining $n$ (among them those for which $s=0$ or a number $\beta$ below is negative).
+
+Take $m$ and $X$ as at the beginning of Section \ref{sec:a}. If $m\ge4^s\ln n$, the ratio is at most $1/n$ by \eqref{eq:manycycles}. Otherwise $D\le2s\,4^s\ln n\le n^{c+o(1)}$. Then $(k+2)D/n\le n^{x+c-1+o(1)}=o(1)$ for all $k\le n^x$, so $\beta=1-o(1)$ in Lemma \ref{lem:many} for these $k$. Fix $A>1$ and let
+\[
+L_j=A^j(\ln n)^3\quad(0\le j\le J),\qquad J=\Bigl\lfloor\frac{x\ln n-3\ln\ln n}{\ln A}\Bigr\rfloor,\qquad\text{so that }L_J\le n^x .
+\]
+
+\paragraph{First case: $S_{\le L_j}\ge n^\kappa$ for some $j\le J$.} Let $L=L_j$. As $\frac34L^32^{-s}\le\frac32n^{3x-c/2}=o(1)$, Lemmas \ref{lem:one} (with $M=0$) and \ref{lem:ears} give $q_L\le1/(1+\frac34S_{\le L})\le\frac43n^{-\kappa}$ for large $n$, and we are done.
+
+\paragraph{Second case: $S_{\le L_j}<n^\kappa$ for all $j\le J$.} Let $0\le j\le J-1$, $M=L_j$ and $L=L_{j+1}=AM$. We claim
+\begin{equation}\label{eq:claim}
+S_{(M,L]}\ \ge\ \tfrac14\ln A-o(1),\qquad\sum_{|C|\le L}2^{-|C|}e(C)=o(1).
+\end{equation}
+\emph{Many closed walks with lengths in $(M,L]$.} Let $\ell=3\lgtwo n$. Multiply \eqref{eq:many} by $1/k$ and sum over the integers $k$ with $\frac M2+\ell\le k\le\frac L2$. As $M\ge(\ln n)^3$, the sum of the $1/k$ is $\ln A+o(1)$, and $3n2^{-k}=o(1)$, so the right-hand side is at least $\ln A-o(1)$. On the left, consider first the terms with $k-h\ge\ell$. Since $t_h\le3n$ and $\sum_{m\ge\ell}\omega_m=O(n^{-3}\log n)$, they contribute $o(1)$. In the other terms $h>k-\ell\ge\frac M2$ and $h<\frac L2$; since $\frac1k\le\frac1h$ and $\sum_k\omega_{k-h}\le1$, they contribute at most
+\[
+\sum_{M/2<h\le L/2}\frac{t_h}h=2\sum_{M/2<h\le L/2}\frac{T_{2h}}{2h}\le2\sum_{M<N\le L}\frac{T_N}N .\qquad\text{Hence}\quad\sum_{M<N\le L}\frac{T_N}N\ge\tfrac12\ln A-o(1).
+\]
+\emph{Most of them are cycles.} We have $\frac94L^22^{-s}\le\frac92n^{2x-c/2}=o(1)$, so for large $n$ Lemma \ref{lem:cyc} bounds the sum of the $U_N/(N2^N)$, $N\le L$, by $\frac12R_L$. By \eqref{eq:TcU} then $R_L\le2S_{\le L}+\frac12R_L$, so $R_L\le4S_{\le L}\le4n^\kappa$; here the assumption of the second case is used for $L=L_{j+1}$. By Lemma \ref{lem:cyc} again, the sum of the $U_N/(N2^N)$ is at most $\frac94L^22^{-s}\cdot4n^\kappa\le18\,n^{2x+\kappa-c/2}=o(1)$. With \eqref{eq:TcU} this gives $2S_{(M,L]}\ge\frac12\ln A-o(1)$.
+
+\emph{Ears.} By Lemma \ref{lem:ears} the second sum in \eqref{eq:claim} is at most $\frac34L^32^{-s}n^\kappa\le\frac32n^{3x+\kappa-c/2}=o(1)$, by \eqref{eq:param}.
+
+\paragraph{Conclusion.} By \eqref{eq:claim} and Lemma \ref{lem:one}, $q_{L_j}\ge q_{L_{j+1}}\bigl(1+\frac14\ln A-o(1)\bigr)$ for $0\le j\le J-1$. After $J$ steps
+\[
+\frac{F(G)}{2^{e(G)}}\le q_{L_J}\le\Bigl(1+\tfrac14\ln A-o(1)\Bigr)^{-J}=n^{-\gamma+o(1)},\qquad\gamma=x\,\frac{\ln(1+\frac14\ln A)}{\ln A}.
+\]
+As $A\to1$, $\gamma$ tends to $x/4>\kappa$. Fix $A$ with $\gamma>\kappa$. Then the ratio is at most $n^{-\kappa}$ for all large $n$. This proves (b).\hfill$\square$
+
+\medskip
+Part (b) gives a second proof that the supremum is less than $1$, without a value: it leaves finitely many cubic graphs to consider, and each of them contains a cycle, so its ratio is less than $1$.
+
+\section{What has been checked, and how}\label{sec:lean}
+\paragraph{Lean.} The folder \prog{lean} of the repository that accompanies this note contains a proof in Lean 4 (with Mathlib v4.36.0) of the following statement: \emph{there is a constant $c>0$ such that $F(G)\le(1-c)\,2^{e(G)}$ for every finite cubic graph $G$ with at least one vertex}. It is proved for Mathlib's simple graphs (\prog{Cubic.main}) and for multigraphs with loops (\prog{Cubic.main\_multigraph}); for simple graphs it is also stated as $\sup F(G)/2^{e(G)}<1$ (\prog{Cubic.supremum\_lt\_one}). The proof is complete and uses only the axioms \prog{propext}, \prog{Classical.choice} and \prog{Quot.sound}. This answers Problem \ref{pr:main}.
+
+Lean does \emph{not} cover the constant $2^{-32}$ of (a), nor anything of (b). The formal statement does not give a value of $c$; its proof uses $1/257$ for $n\ge2^{256}$ and $2^{-3\cdot2^{256}}$ for smaller $n$. The formal proof follows the plan of this note, with the recursions \eqref{eq:rec}, but with cruder estimates in place of Lemmas \ref{lem:cyc} and \ref{lem:ears}. So it confirms the answer to the problem, not every step of the text.
+
+\paragraph{Programs.} The proof does not depend on a computer. The folder \prog{checks} contains programs that test each displayed identity and inequality of Sections \ref{sec:walks} and \ref{sec:one} in exact arithmetic on small graphs, recompute the numbers in Section \ref{sec:a} and the choice of parameters in Section \ref{sec:b}, and compute the values of $F(G)$ quoted in Section 1 in two ways.
+
+\section{Credits, limits of the search, and use of AI}\label{sec:credits}
+The question is due to Borb\'enyi, Csikv\'ari and Luo. The study of the random subgraph with non-backtracking walks and disjoint short cycles goes back to Alon and Bachmat \cite{AB}; that many disjoint short cycles make $F(G)$ small is also noted in \cite{BCL}. Harris' inequality is from \cite{Harris}; the Lean proof uses the version for families of sets in Mathlib. We cite \cite{BCL} in its arXiv version and did not compare it with the journal version. We did not read \cite{Harris}, nor the older papers on cycle codes by Decreusefond and Z\'emor \cite{DZ} and by Tillich and Z\'emor (\emph{SIAM J. Discrete Math.}\ 10 (1997), 447--459), which we know from \cite{NvZ}. The search for earlier answers covered the papers listed as citing \cite{BCL,AB,Nelson,NvZ,DZ}, zbMATH, arXiv, Zenodo, GitHub and question-and-answer sites. Most of these papers were only seen by title or searched by keyword. Of the eight papers that cite \cite{BCL}, five were searched by keyword; the others, among them arXiv 2012.13468 and doi 10.1016/j.disc.2026.115290, were seen by title; at least two of the five papers that cite \cite{AB} were not opened. Google Scholar could not be used.
+
+The proofs, the programs, the Lean files and the text were produced with Anthropic's Claude Opus 5.6, directed by Ignacio Bol\'ivar Centeno. Two separate AI agents (Claude), which had neither found nor written the proof, checked both parts line by line and with programs of their own; one of them read an earlier text, with another proof of Lemma \ref{lem:many} and computed numbers in (a), and the other read the text given here. The recursions \eqref{eq:rec} are proved in Lean. A third agent (Claude) compared the statement in Lean with Problem \ref{pr:main}. No human expert has refereed the proof.
+
+\begin{thebibliography}{9}\itemsep=0pt\small
+\bibitem{AB} N. Alon and E. Bachmat, Regular graphs whose subgraphs tend to be acyclic, \emph{Random Structures \& Algorithms} 29 (2006), 324--337. \href{https://doi.org/10.1002/rsa.20107}{doi:10.1002/rsa.20107}; \href{https://web.math.princeton.edu/~nalon/PDFS/abachmat2.pdf}{author's copy}.
+\bibitem{BCL} M. Borb\'enyi, P. Csikv\'ari and H. Luo, On the number of forests and connected spanning subgraphs, \emph{Graphs and Combinatorics} 37 (2021), 2655--2678. \href{https://arxiv.org/abs/2005.12752v4}{arXiv:2005.12752v4}; \href{https://doi.org/10.1007/s00373-021-02382-x}{doi:10.1007/s00373-021-02382-x}.
+\bibitem{DZ} L. Decreusefond and G. Z\'emor, On the error-correcting capabilities of cycle codes of graphs, \emph{Combinatorics, Probability and Computing} 6 (1997), 27--38. \href{https://doi.org/10.1017/S0963548396002878}{doi:10.1017/S0963548396002878}.
+\bibitem{Harris} T. E. Harris, A lower bound for the critical probability in a certain percolation process, \emph{Proceedings of the Cambridge Philosophical Society} 56 (1960), 13--20. \href{https://doi.org/10.1017/S0305004100034241}{doi:10.1017/S0305004100034241}.
+\bibitem{Nelson} P. Nelson, On the probability that a random subgraph contains a circuit, \emph{Journal of Graph Theory} 85 (2017), 644--650. \href{https://arxiv.org/abs/1502.05009}{arXiv:1502.05009}; \href{https://doi.org/10.1002/jgt.22095}{doi:10.1002/jgt.22095}.
+\bibitem{NvZ} P. Nelson and S. H. M. van Zwam, The maximum-likelihood decoding threshold for cycle codes of graphs, \emph{IEEE Transactions on Information Theory} 62 (2016), 5316--5322. \href{https://arxiv.org/abs/1504.05225}{arXiv:1504.05225}; \href{https://doi.org/10.1109/TIT.2016.2540927}{doi:10.1109/TIT.2016.2540927}.
+\end{thebibliography}
+\end{document}

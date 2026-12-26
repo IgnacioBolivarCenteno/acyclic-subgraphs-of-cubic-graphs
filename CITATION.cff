@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this result, please cite the note."
+title: "Acyclic subgraphs of cubic graphs: the share of edge sets without a cycle is bounded away from 1"
+type: software
+authors:
+  - family-names: "Bolívar Centeno"
+    given-names: "Ignacio"
+date-released: 2026-12-26
+license:
+  - CC-BY-4.0
+  - Apache-2.0
+preferred-citation:
+  type: article
+  title: "Acyclic subgraphs of cubic graphs: the share of edge sets without a cycle is bounded away from 1"
+  authors:
+    - family-names: "Bolívar Centeno"
+      given-names: "Ignacio"
+  year: 2026
+references:
+  - type: article
+    title: "On the number of forests and connected spanning subgraphs"
+    authors:
+      - family-names: "Borbényi"
+        given-names: "Márton"
+      - family-names: "Csikvári"
+        given-names: "Péter"
+      - family-names: "Luo"
+        given-names: "Haoran"
+    journal: "Graphs and Combinatorics"
+    volume: 37
+    year: 2021
+    doi: 10.1007/s00373-021-02382-x
